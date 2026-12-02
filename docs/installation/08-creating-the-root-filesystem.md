@@ -38,6 +38,10 @@ libraries which must be linked to userspace applications at runtime.
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/lib
 cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/lib/libgcc*.so* ./
+cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/lib/libstdc++.so.6.0.36 ./
+${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_N64_LINUX}-strip libstdc++.so.6.0.36
+ln -sf libstdc++.so.6.0.36 libstdc++.so.6
+ln -sf libstdc++.so.6 libstdc++.so
 ```
 
 #### Chapter 8.1.2 - Installing `musl`
