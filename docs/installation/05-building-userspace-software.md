@@ -42,7 +42,35 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-### Chapter 5.2 - Building `tux64-init`
+### Chapter 5.2 - Building `tux64-n64io`
+
+`tux64-n64io` is a library which provides abstractions for handing N64-specific
+I/O devices, such as controllers.  Note that we only compile a static library.
+That is because currently, we only use `tux64-n64io` for `tux64-termkb`, so
+there is no benefit to creating a shared library.
+
+```
+mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_LINUX}-tux64-n64io
+cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_LINUX}-tux64-n64io
+
+(
+   . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
+      ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_N64_LINUX}
+   ../../sources/tux64-*/n64io/configure \
+      --disable-dependency-tracking \
+      --host=${TUX64_TARGET_N64_LINUX} \
+      --prefix=${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX} \
+      CFLAGS="${TUX64_CFLAGS_N64_LINUX}" \
+      ASFLAGS="${TUX64_ASFLAGS_N64_LINUX}" \
+      LDFLAGS="${TUX64_LDFLAGS_N64_LINUX}" \
+      --disable-shared
+)
+
+make -j${TUX64_MAKEOPTS}
+make -j${TUX64_MAKEOPTS} install
+```
+
+### Chapter 5.3 - Building `tux64-init`
 
 `tux64-init` is our own init process, which is designed to be extremely
 minimal and lightweight, while also provided a standard and portable codebase.
@@ -71,7 +99,7 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-### Chapter 5.3 - Building `zlib`
+### Chapter 5.4 - Building `zlib`
 
 `zlib` is a compression library used by various standard tools.
 
@@ -92,7 +120,7 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-### Chapter 5.4 - Building `openssl`
+### Chapter 5.5 - Building `openssl`
 
 `openssl` provides cryptography and network communication functions which are
 used by many different packages.  Note that if you are compiling a 64-bit
@@ -120,7 +148,7 @@ make -j${TUX64_MAKEOPTS} build_libs
 make -j${TUX64_MAKEOPTS} install_dev
 ```
 
-### Chapter 5.5 - Building `gmp`
+### Chapter 5.6 - Building `gmp`
 
 `gmp` is the GNU Multi Precision library, and it allows for math on
 arbitrarily-large numbers.  It is an optional dependency for `coreutils`, which
@@ -149,7 +177,7 @@ make -j${TUX64_MAKEOPTS} install
 TODO: this does not work as we get "long long reliability" issues during
 configuration.
 
-### Chapter 5.6 - Building `ncurses`
+### Chapter 5.7 - Building `ncurses`
 
 Ncurses is a library which provides terminal control and textual user
 interfaces inside a terminal.  It is a dependency for many terminal
@@ -200,7 +228,7 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-### Chapter 5.7 - Building `coreutils`
+### Chapter 5.8 - Building `coreutils`
 
 GNU Coreutils provides basic commands expected on unix-like operating systems,
 such as `cat`, `ls`, `whoami`, `uname`, etc.
@@ -238,7 +266,7 @@ make -j${TUX64_MAKEOPTS} install
 
 TODO: Build/link against `gmp` once we get it building.
 
-### Chapter 5.8 - Building `util-linux`
+### Chapter 5.9 - Building `util-linux`
 
 `util-linux` provides many standard Linux utilities such as `cal`, `lsblk`,
 `more`, `dmesg`, and `hexdump`.
@@ -291,7 +319,7 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-### Chapter 5.9 - Building `kmod`
+### Chapter 5.10 - Building `kmod`
 
 `kmod` provides utilities for managing kernel modules, such as loading and
 unloading.  Importantly, it is used by the kernel to dynamically load and
@@ -320,7 +348,7 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-### Chapter 5.10 - Building `procps`
+### Chapter 5.11 - Building `procps`
 
 `procps` provides many command-line utilities for interacting with Linux's
 proc filesystem, such as `ps`, `free`, and `top`.
@@ -354,7 +382,7 @@ make -j${TUX64_MAKEOPTS} install
 
 TODO: `top` segfaults on start.  This needs to be fixed.
 
-### Chapter 5.11 - Building `dash`
+### Chapter 5.12 - Building `dash`
 
 `dash` is a minimal POSIX-compliant shell which is designed for embedded or
 otherwise memory-restricted systems.
@@ -379,7 +407,7 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-### Chapter 5.12 - Building `grep`
+### Chapter 5.13 - Building `grep`
 
 `grep` is a tool which allows searching for text in files via regular
 expressions.
@@ -409,7 +437,7 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-### Chapter 5.13 - Building `sed`
+### Chapter 5.14 - Building `sed`
 
 `sed` is a stream editor which is often used in bash scripts for preforming
 transformations on text streams.
@@ -441,7 +469,7 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-### Chapter 5.14 - Building `bc`
+### Chapter 5.15 - Building `bc`
 
 `bc` is an arbitrary precision calculator with scripting support.  It can be
 useful for performing basic arithmetic from the command line.
@@ -465,7 +493,7 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-### Chapter 5.15 - Building `tar`
+### Chapter 5.16 - Building `tar`
 
 `tar` is a tool for creating, extracting, and inspecting tape archives, also
 called tarballs.
@@ -495,7 +523,7 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-### Chapter 5.16 - Building `gzip`
+### Chapter 5.17 - Building `gzip`
 
 `gzip` is a compression and decompression utility for gzip-compressed files.
 
@@ -520,7 +548,7 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-### Chapter 5.17 - Building `time`
+### Chapter 5.18 - Building `time`
 
 `time` is a program which runs another program, then reports how long it took
 to execute the program.
@@ -545,7 +573,7 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-### Chapter 5.18 - Building `nano`
+### Chapter 5.19 - Building `nano`
 
 `nano` is a simple terminal-based text editor useful for memory-constrained
 environment (such as a Nintendo 64!).
@@ -588,7 +616,7 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-### Chapter 5.19 - Building `fastfetch`
+### Chapter 5.20 - Building `fastfetch`
 
 `fastfetch` is a modern neofetch substitute written in C.  This program prints
 system information to aid in flexing your Linux rice.
