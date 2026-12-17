@@ -1,0 +1,5 @@
+tux64-n64io is a library which provides abstractions of I/O devices specific to
+the Nintendo 64, such as controllers.  It is primarily intended to be run
+directly on the Nintendo 64.  This library is not intended to be run on a PC
+which has Nintendo 64 devices connected through an adaptor, however this code
+may be adapted to handle such interconnects.
