@@ -13,9 +13,10 @@ right after the console powers on and starts executing code from the cartridge.
 
 ### Chapter 9.1 - Building `tux64-lib` For The Bootloader
 
-Before we build the bootloader, we first need to build `tux64-lib` targetting
-the bootloader, as the bootloader has a different environment and target to
-both the host and Nintendo 64 userspace.
+Before we build the bootloader, we first need to build `tux64-lib` again (don't
+worry, this is the last time!)  Since our bootloader runs as flat code, without
+an operating system, `tux64-lib` needs to be configured differently to not rely
+on an operating system.
 
 ```
 mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-tux64-lib
@@ -58,30 +59,31 @@ console type, you will get a black screen.  For example, a bootloader configured
 with only NTSC support running on a PAL console will not work.
 
 In addition, you can configure the color palette for the on-screen console.  By
-default, it uses white text on a black background.  To customize this, set the
-`${CONFIG_COLOR_FOREGROUND}` and `${CONFIG_COLOR_BACKGROUND}` to one of the
-pre-defined colors.  This can be any of the following:
+default, it uses white text on a sapphire (also known as dark-blue...)
+background.  To customize this, set the `${CONFIG_COLOR_FOREGROUND}` and
+`${CONFIG_COLOR_BACKGROUND}` to one of the pre-defined colors.  This can be any
+of the following:
 
-- `white`
-- `black`
-- `gray` or `grey`
-- `magenta`
-- `red`
-- `orange`
-- `yellow`
-- `green`
-- `cyan`
-- `blue`
-- `indigo`
-- `violet`
-- `purple`
-- `ruby`
-- `emerald`
-- `sapphire`
+* `white`
+* `black`
+* `gray` or `grey`
+* `magenta`
+* `red`
+* `orange`
+* `yellow`
+* `green`
+* `cyan`
+* `blue`
+* `indigo`
+* `violet`
+* `purple`
+* `ruby`
+* `emerald`
+* `sapphire`
 
 There are a few other configuration options, which you can find more information
 about in the `configure` script's help menu.  The provided configuration here is
-a "full-featured" build, which should support general use-cases.  For those
+a "full-featured" build, which should support general use cases.  For those
 looking to squeeze every byte out of their console, you may want to consider
 disabling unused features.
 
@@ -125,5 +127,6 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-We will now proceed to [creating the ROM image](10-creating-the-rom-image.md).
+Now that we have a bootloader, a kernel, and a root filesystem image, we may now
+[create the ROM image](10-creating-the-rom-image.md).
 

@@ -6,10 +6,14 @@
 
 ## Chapter 1 - Setup
 
-We will create a directory which will store all files relating to Tux64.  This will allow us to isolate our build from the rest of the system so we can simply delete the entire directory once we finish our installation.  The recommended directory structure, which will be assumed for the rest of the installation guide, is as follows:
+We will create a directory which will store all files relating to Tux64.  This
+will allow us to isolate our build from the rest of the system so we can simply
+delete the entire directory once we finish our installation.  The recommended
+directory structure, which will be assumed for the rest of the installation
+guide, is as follows:
 
 ```
-(TUX64 BUILD ROOT)/
+[TUX64 BUILD ROOT]/
    sources/
    builds/
    scripts/

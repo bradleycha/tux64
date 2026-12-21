@@ -25,9 +25,10 @@ especially if you encounter issues during the build process.
 
 We will be building most of our software using GNU Autotools, GNU Make, and
 other free software.  If building on Windows, it's recommended to use Windows
-Subsystem for Linux and perform compilation within there.  If on Linux or some
-flavor of BSD, you likely already have all the necessary tools to build Tux64.
-If not, you may have to download your distribution's "developer" toolchain.
+Subsystem for Linux and perform compilation within there.  If on a UNIX-like
+operating system (Linux, Mac, any of the BSDs), you likely already have all the
+necessary tools to build Tux64.  If not, you may have to download your
+distribution's "developer" toolchain.
 
 For example, on Debian, Ubuntu, Mint, etc., you would type the following:
 

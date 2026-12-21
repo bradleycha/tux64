@@ -30,7 +30,7 @@ cargo build --release \
 cp release/ipl3hasher-new ${TUX64_BUILD_ROOT}/tools/bin/
 ```
 
-You can now run ipl3hasher-new with the following command:
+You can now run `ipl3hasher-new` with the following command:
 
 ```
 ${TUX64_BUILD_ROOT}/tools/bin/ipl3hasher-new
@@ -38,8 +38,9 @@ ${TUX64_BUILD_ROOT}/tools/bin/ipl3hasher-new
 
 ### Calculating CIC data
 
-We will now use ipl3hasher-new to brute-force the CIC data for force the stage-0 CIC checksum to match.
-For now, we target the `CIC-6102` only, but future versions may target multiple CIC revisions.
+We will now use `ipl3hasher-new` to brute-force the CIC data for force the
+stage-0 CIC checksum to match.  For now, we target the `CIC-6102` only, but
+future versions may target multiple CIC revisions.
 
 ```
 ${TUX64_BUILD_ROOT}/tools/bin/ipl3hasher-new \

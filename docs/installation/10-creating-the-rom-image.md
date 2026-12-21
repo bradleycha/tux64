@@ -13,7 +13,7 @@ be loading either into an emulator or onto a flashcart to boot Linux.
 ### Chapter 10.1 - Configuring The ROM Image
 
 We will be creating a bootable ROM image using `tux64-mkrom`.  This tool has
-various options to confiure the output ROM, all of which can be seen by running
+various options to configure the output ROM, all of which can be seen by running
 `tux64-mkrom --help`.
 
 We'll first create our directory for the configuration file and final ROM image:
@@ -81,5 +81,6 @@ ${TUX64_BUILD_ROOT}/tools/bin/tux64-mkrom \
 
 Our final Tux64 ROM image should now be output to `tux64.n64`!
 
-We will now proceed to [booting the ROM image](11-booting-the-rom-image.md).
+Now that we have our Tux64 ROM image created, we will now proceed to
+[booting the ROM image](11-booting-the-rom-image.md).
 

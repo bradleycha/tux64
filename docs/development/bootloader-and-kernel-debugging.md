@@ -81,11 +81,11 @@ make -j${TUX64_MAKEOPTS} install
 
 It's recommended to use Ares with the N64 core for development, as it's an
 accurate emulator with support for development features, such as viewing memory,
-monitoring various I/O components, and most importantly - remote debugging via
-GDB.  It's open-source and cross-platform, and there's no wonderful features
-like adding a donation pop-up which blocks using the emulator for 30 seconds.
-We will show how to attach GDB and debug as early as the first instruction of
-the boot process, complete with full symbolic debugging.
+monitoring various I/O components, and most importantly -- remote debugging via
+GDB.  It's open-source, cross-platform, and there's no wonderful features like
+adding a donation pop-up which blocks using the emulator for 30 seconds.  We
+will show how to attach GDB and debug as early as the first instruction of the
+boot process, complete with full symbolic debugging.
 
 #### Obtaining Sources
 
@@ -133,16 +133,16 @@ ${TUX64_BUILD_ROOT}/tools/bin/ares
 #### Configuring Ares for Debugging
 
 Before attempting to attach GDB, you should do the following:
-   * Disable the recompiler and use the interpreter under Settings > Options > Force Interpreter
-   * Enable GDB server under Settings > Debug > Enabled
-   * Enable GDB IPv4 support under Settings > Debug > Use IPv4
-   * Set on-focus-loss behavior to "Block input" under Settings > Drivers > When focus is lost
-   * Launch the GDB server on boot under Settings > Boot Options > Launch Tracer
+   * Disable the recompiler and use the interpreter under `Settings > Options > Force Interpreter`
+   * Enable the GDB remote debugging server under `Settings > Debug > Enabled`
+   * Enable GDB IPv4 support under `Settings > Debug > Use IPv4`
+   * Set on-focus-loss behavior to "Block input" under `Settings > Drivers > When focus is lost`
+   * Launch the GDB server on boot under `Settings > Boot Options > Launch Tracer`
 
 Additionally, if you're doing bootloader or kernel development and applied the above patches, the following options might be interesting:
-   * Disable RDRAM pre-initialization under Settings > Options > Nintendo 64 Settings > Pre-Initialize RDRAM
-   * Disable IPL2 checksum enforcement under Settings > Options > Nintendo 64 Settings > Enforce IPL2 Checksum
-   * Enable kernel `printk()` tracing under Tools > Tracer > PI Serial
+   * Disable RDRAM pre-initialization under `Settings > Options > Nintendo 64 Settings > Pre-Initialize RDRAM`
+   * Disable IPL2 checksum enforcement under `Settings > Options > Nintendo 64 Settings > Enforce IPL2 Checksum`
+   * Enable kernel `printk()` tracing under `Tools > Tracer > PI Serial`
 
 #### Attaching GDB
 
@@ -155,7 +155,7 @@ ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_N64_BOOTLOADER}-gdb
 Connect to Ares with the following GDB command:
 
 ```
-target remote localhost:(Ares GDB Server Port, default 9123)
+target remote localhost:[Ares GDB Server Port, default 9123]
 ```
 
 This will attach to Ares's GDB server, debugging the emulated N64.
@@ -164,7 +164,7 @@ To debug the bootloader, type the following GDB command, where 'N' is the
 bootloader stage you wish to debug:
 
 ```
-add-symbol-file ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_BOOTLOADER}/share/tux64-boot/stageN.sym
+add-symbol-file ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_BOOTLOADER}/share/tux64-boot/stage[N].sym
 ```
 
 We can repeat the above command to load symbols from as many stages as we like.
@@ -178,7 +178,7 @@ Alternatively, you can load the symbol file when launching GDB:
 
 ```
 ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_N64_BOOTLOADER}-gdb \
-   -s ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_BOOTLOADER}/share/tux64-boot/stageN.sym
+   -s ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_BOOTLOADER}/share/tux64-boot/stage[N].sym
 ```
 
 This has the advantage of being an easily copy-pasted command, but only one
@@ -199,7 +199,7 @@ ${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_N64_LINUX}-gdb \
 ```
 
 To start the emulator, type `continue`, or `c` for short in GDB, then untick
-Tools > Pause Emulation.
+`Tools > Pause Emulation`.
 
 ### Debugging on Real Hardware
 
@@ -329,9 +329,9 @@ cat sram-dump.txt
 
 #### Attaching GDB for Bootloader Debugging
 
-TODO: implement and document once we get stage-0 working.
+TODO: document once we implement remote debugging from the bootloader
 
 #### Attaching GDB for Kernel Debugging
 
-TODO: implement and document once we get stage-0 working.  For this, we will need serial support and KGDB.
+TODO: document once we implement remote debugging from the kernel
 

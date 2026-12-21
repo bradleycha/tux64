@@ -6,14 +6,18 @@
 
 ## Chapter 5 - Building Userspace Software
 
-We will now build software which will be installed to the root filesystem for
-the Nintendo 64.
+Now that we have all of our required tools and software for the host, we will
+now build software for the Nintendo 64's Linux userspace.  For this chapter, we
+will only install to the build root's `tools` directory.  Later on, we will
+install our userspace software to the `rootfs` directory, which will ultimately
+be used to create the root filesystem image for the Nintendo 64.
 
 ### Chapter 5.1 - Building `tux64-lib` For The Nintendo 64 Userspace
 
-Tux64-specific programs which run on the Nintendo 64 require `tux64-lib`, which
-must be compiled seperately since the Nintendo 64 userspace is a different
-target from our host.
+We will now compile `tux64-lib` again, but now targetting the Nintendo 64
+running under Linux.  Notice that while the configure command is similar to the
+host's `tux64-lib` build, we now use `${TUX64_TARGET_N64_LINUX}` instead of
+`${TUX64_TARGET_HOST}`, as well as enabling different features.
 
 ```
 mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_LINUX}-tux64-lib
@@ -380,8 +384,6 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-TODO: `top` segfaults on start.  This needs to be fixed.
-
 ### Chapter 5.12 - Building `dash`
 
 `dash` is a minimal POSIX-compliant shell which is designed for embedded or
@@ -705,5 +707,7 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-We will now proceed to [building the kernel](06-building-the-kernel.md).
+If you're still here...it's not over yet!  We now need a kernel to run all of
+our software on.  Therefore, we must proceed to
+[building the kernel](06-building-the-kernel.md).
 

@@ -190,12 +190,12 @@ make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
 ```
 
-If successful so far, you now have a fully built host toolchain!
+If successful so far, you will now have a fully built host toolchain!
 
 ### Chapter 3.2 - Building The Bootloader's Toolchain
 
-First we need to build `binutils` for the Nintendo 64's bootloader toolchain.
-Note that we use our bootstrapped host toolchain to build the cross-toolchain,
+We will start by building `binutils` for the Nintendo 64's bootloader toolchain.
+Note that we use our bootstrapped host toolchain to build the cross toolchain,
 however we are still building code to run on the host right now, so we use the
 host's compiler flags.
 
@@ -271,11 +271,11 @@ make -j${TUX64_MAKEOPTS} all-target-libgcc
 make -j${TUX64_MAKEOPTS} install-target-libgcc
 ```
 
-We now have all the tools required to build the bootloader!
+Once complete, you will now have a cross toolchain for the bootloader!
 
 ### Chapter 3.3 - Building The Nintendo 64 Kernel and Userspace Toolchain
 
-Now we need to build the toolchail which will compile the Nintendo 64's Linux
+Now we need to build the toolchain which will compile the Nintendo 64's Linux
 kernel and userspace software.  This is the most tedious part, because we have
 to build `musl` to build the toolchain, but we need the toolchain to build
 `musl`.

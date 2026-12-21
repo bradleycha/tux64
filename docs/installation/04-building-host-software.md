@@ -13,7 +13,7 @@ provide required tools and libraries for building the rest of the system.
 
 `tux64-lib` is a library for Tux64 programs which contains globally-shared
 functionality.  This is required for all platforms which will run Tux64-specific
-programs.  For now, we only need to build it for our host target.
+programs.  For now, we will only build it for our host target.
 
 ```
 mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-tux64-lib
@@ -128,5 +128,6 @@ many tools, but we only need `mke2fs`.  In fact, attempting to install all tools
 will give errors due to `e2fsprogs` attempting to install udev rules to the
 host's root filesystem.
 
-We will now proceed to [building userspace software](05-building-userspace-software.md).
+With all of our host software installed to our build root, we will now proceed
+to [building userspace software](05-building-userspace-software.md).
 

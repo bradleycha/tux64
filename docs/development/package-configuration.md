@@ -13,11 +13,11 @@ debugging:
 
 | Name | Value |
 |------|-------|
-| TUX64_CFLAGS_COMMON | -pipe -O0 -g |
-| TUX64_LDFLAGS_COMMON |  |
-| TUX64_CFLAGS_HOST | ${TUX64_CFLAGS_COMMON} -march=native |
-| TUX64_CFLAGS_N64_COMMON | ${TUX64_CFLAGS_COMMON} -march=vr4300 -mfix4300 |
-| TUX64_CFLAGS_N64_BOOTLOADER | ${TUX64_CFLAGS_N64_COMMON} -mabi=o64 |
+| `TUX64_CFLAGS_COMMON` | `-pipe -O0 -g` |
+| `TUX64_LDFLAGS_COMMON` |  |
+| `TUX64_CFLAGS_HOST` | `${TUX64_CFLAGS_COMMON} -march=native` |
+| `TUX64_CFLAGS_N64_COMMON` | `${TUX64_CFLAGS_COMMON} -march=vr4300 -mfix4300` |
+| `TUX64_CFLAGS_N64_BOOTLOADER` | `${TUX64_CFLAGS_N64_COMMON} -mabi=o64` |
 
 You may either overwrite `buildconf.sh`, or save the modified version to a new
 file, such as `buildconf-dev.sh` so you may use the development
@@ -33,8 +33,8 @@ which controls whether we are building with debugging enabled, or alternatively
 the release flags to use.  For debugging, replace `Release` or `MinSizeRel` with
 `Debug`.  This will enable debug symbols with compiler optimizations disabled.
 If you would like to build debug symbols with compiler optimizations enabled,
-you may instead use `RelWithDebInfo`.  For more information, see the online
-documentation for CMake.
+you may instead use `RelWithDebInfo`.  For more information, click
+[here](https://cmake.org/cmake/help/latest/variable/CMAKE_BUILD_TYPE.html).
 
 ### Enabling Dependency Tracking
 
@@ -68,7 +68,7 @@ Kernel hacking  --->
 Additionally, the default `kernel-make.sh` includes `INSTALL_MOD_STRIP=1`,
 which strips debug information and unused data from kernel modules.  To disable
 this, you may either set `INSTALL_MOD_STRIP=0`, or simply remove it from the
-make command.
+make command in `kernel-make.sh`.
 
 Now recompile and install the kernel and kernel modules, as well as rebuild the
 root filesystem and ROM image as detailed in the installation guide.
@@ -110,7 +110,8 @@ and can be safely left disabled.
 `tux64-boot` can be optionally configured with `--enable-dump-to-sram`.  This
 will add the ability to dump the entire general-purpose register file and
 current status code to cartridge SRAM with the macro
-`TUX64_BOOT_STAGE0_DUMP_TO_SRAM`.
+`TUX64_BOOT_STAGE0_DUMP_TO_SRAM`.  For more information on this macro, see
+[here](bootloader-and-kernel-debugging.md).
 
 This can be used to aid in stage-0 debugging without the need of a logic
 analyzer as detailed above.  However, it will require a flashcart with the

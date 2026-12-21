@@ -291,9 +291,9 @@ dd \
     count=48
 ```
 
-This will create a 32MiB image file.  This should be plently enough for most
-users.  Note that `bs=1M` means "block size of 1 mebibyte", and `count=32`
-means "copy 32 blocks of size 1 mebibyte".  This should help if you would like
+This will create a 48MiB image file.  This should be plently enough for most
+users.  Note that `bs=1M` means "block size of 1 mebibyte", and `count=48`
+means "copy 48 blocks of size 1 mebibyte".  This should help if you would like
 to create root filesystem images of different sizes.  Note, however, that the
 root filesystem image must be aligned to a 4KiB boundary.
 
@@ -321,5 +321,5 @@ recommended to read the manpages for `mke2fs`.
 We now have our root filesystem image created, and ready to be installed.
 However, we still need a way to boot our kernel image with our root filesystem.
 
-We will now proceed to [building the bootloader](09-building-the-bootloader.md).
+To fix this, we need to [build the bootloader](09-building-the-bootloader.md).
 

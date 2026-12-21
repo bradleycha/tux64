@@ -6,14 +6,14 @@
 
 ## Chapter 6 - Building The Kernel
 
-Now is the time you've been waiting for!  Time to build a Linux kernel for the
-Nintendo 64!
+Now is the time you've been waiting for (or dreading!)  Time to build a Linux
+kernel for the Nintendo 64!
 
 Since the kernel is built with raw Makefiles, there is no `configure` step to
 store the build tools and flags.  This means we have to specify our toolchain
 every time we run a make command.  To mitigate this, we'll make use of the
-`kernel-make` script.  If you'd like to customize your kernel make command, take
-a look at `${TUX64_BUILD_ROOT}/scripts/kernel-make.sh`.
+`kernel-make.sh` script.  If you'd like to customize your kernel make command,
+take a look at `${TUX64_BUILD_ROOT}/scripts/kernel-make.sh`.
 
 ### Chapter 6.1 - Configuring The Kernel
 
@@ -168,7 +168,8 @@ General architecture-dependent options  --->
 ```
 
 Note that you don't necessarily have to use "-tux64" as the local version, but
-the branding is nice. :)
+you will likely face extreme system instability and brain corruption if you
+skip this step ;)
 
 Make sure to save the kernel config before exiting.  You are now ready to build
 a kernel image.
@@ -213,5 +214,6 @@ Note that we remove the symlink to the kernel sources.  This is because storing
 the kernel sources on the root filesystem would use way too much memory, in
 addition to the automatically generated symlink being broken.
 
-We will now proceed to [creating the initramfs](07-creating-the-initramfs.md).
+If successful, we will now proceed to
+[creating the initramfs](07-creating-the-initramfs.md).
 

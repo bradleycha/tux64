@@ -37,11 +37,9 @@ tux64-boot: fix regression in stage-0 after incorrectly reallocating registers
 Be prepared for changes to be requested and for you to explain yourself.  This
 doesn't mean you're a bad programmer and should bugger off necessarily, as you
 could get your code submitted after a few simple changes, but you shouldn't
-expect your code to always be graciously accepted immediately.  As of writing
-(October 2025), I'm in my Senior year of a CS and Math major and I'm also taking
-graduate CS classes, and I also have other projects I work on.  If I take some
-time to review your pull request, please be patient.  I'm not deliberately
-ignoring you, I'm probably just busy or burnt out.
+expect your code to always be graciously accepted immediately.  This may be
+surprising, but my entire life is not Tux64.  I have other stuff going on,
+therefore I may take a varying amount of time to get back to you.
 
 ## Issues
 
