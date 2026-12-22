@@ -147,8 +147,8 @@ for bin in bits cal chmem choom chrt colcrt colrm column copyfilerange\
     last logger look lsblk lsclocks lscpu lsfd lsipc lsirq lslocks lslogins\
     lsmem lsns mcookie mesg more mountpoint namei nsenter pipesz prlimit rename\
     renice rev script scriptlive scriptreplay setarch setpgid setsid setterm\
-    taskset uclampset ul umount unshare utmpdump uuidgen uuidparse waitpid\
-    wdctl whereis; do
+    taskset uclampset ul unshare utmpdump uuidgen uuidparse waitpid wdctl\
+    whereis; do
     
     cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/bin/$bin ./
 done
