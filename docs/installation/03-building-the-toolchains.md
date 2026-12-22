@@ -386,7 +386,6 @@ cd ${TUX64_BUILD_ROOT}/builds/musl-bootstrap
 
 make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
-make -j${TUX64_MAKEOPTS} install-headers
 ```
 
 Now we will return to the bootstrapping `gcc` build to build the rest of the
@@ -423,7 +422,6 @@ cd ${TUX64_BUILD_ROOT}/builds/musl
 
 make -j${TUX64_MAKEOPTS}
 make -j${TUX64_MAKEOPTS} install
-make -j${TUX64_MAKEOPTS} install-headers
 ```
 
 Lastly, we will build the full `gcc` toolchain.  Notice that we will link
