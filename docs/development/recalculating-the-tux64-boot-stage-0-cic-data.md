@@ -14,7 +14,7 @@ The following tools are needed to re-calculate the stage-0 CIC data:
 
 | Package | Version | Notes |
 |---------|---------|-------|
-| [ipl3hasher-new](https://github.com/Polprzewodnikowy/ipl3hasher-new) | 1.3.0 | This requires a Rust toolchain to be installed. |
+| [ipl3hasher-new](https://github.com/Polprzewodnikowy/ipl3hasher-new) | 1.3.0 | Signed tarballs are not available.  This requires a Rust toolchain to be installed. |
 
 ### Building ipl3hasher-new
 

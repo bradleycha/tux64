@@ -16,7 +16,7 @@ The process of obtaining sources is the same as the installation guide.
 
 | Package | Version | Notes |
 |---------|---------|-------|
-| [gdb](https://www.sourceware.org/gdb/) | 18.1 | |
+| [gdb](https://www.sourceware.org/gdb/) | 18.1 | Signed tarballs are not available. |
 
 ### Building `gdb`
 
@@ -217,7 +217,7 @@ it will not be documented here.
 
 | Package | Version | Notes |
 |---------|---------|-------|
-| [SummerCart64](https://github.com/Polprzewodnikowy/SummerCart64/) | 2.20.2 | |
+| [SummerCart64](https://github.com/Polprzewodnikowy/SummerCart64/) | 2.20.2 | Signed tarballs are not available.  This requires a Rust toolchain to be installed. |
 
 #### Building `tux64-sramdumper`
 
