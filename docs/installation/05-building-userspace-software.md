@@ -103,7 +103,9 @@ make -j${TUX64_MAKEOPTS} install
 
 ### Chapter 5.4 - Building `zlib`
 
-`zlib` is a compression library used by various standard tools.
+`zlib` is a compression library which implements the Deflate algorithm.  With
+the tools we are installing, only `openssl` uses `zlib`, so we will build `zlib`
+only as a static library.
 
 ```
 mkdir ${TUX64_BUILD_ROOT}/builds/zlib
@@ -115,7 +117,8 @@ cd ${TUX64_BUILD_ROOT}/builds/zlib
    CFLAGS="${TUX64_CFLAGS_N64_LINUX}" \
    LDFLAGS="${TUX64_LDFLAGS_N64_LINUX}" \
    ../../sources/zlib-*/configure \
-      --prefix=${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}
+      --prefix=${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX} \
+      --disable-shared
 )
 
 make -j${TUX64_MAKEOPTS}
@@ -141,7 +144,7 @@ cd ${TUX64_BUILD_ROOT}/builds/openssl
       ASFLAGS="${TUX64_ASFLAGS_N64_LINUX}" \
       LDFLAGS="${TUX64_LDFLAGS_N64_LINUX}" \
       linux-mips32 \
-      zlib-dynamic \
+      zlib \
       no-threads \
       no-egd
 )
