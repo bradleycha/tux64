@@ -100,7 +100,6 @@ the format `[NAME]-[VERSION]`.
 | [musl](https://musl.libc.org/) | 1.2.6 | It is highly recommended to apply the security patches listed on the homepage.  You can download the patch file (link is the underlined "patch"/"patched") and apply it with `cd musl-* && git apply [patch]`. |
 | [zlib](https://zlib.net/) | 1.3.2 | |
 | [openssl](https://openssl-library.org/) | 4.0.3 | |
-| [gmp](https://gmplib.org/) | 6.3.0 | |
 | [ncurses](https://invisible-island.net/ncurses/) | 6.6 | Signed tarballs are not available.  Older package versions can be found [here](https://invisible-island.net/archives/ncurses/). |
 | [coreutils](https://www.gnu.org/software/coreutils/) | 9.12 | |
 | [util-linux](https://kernel.org/pub/linux/utils/util-linux/) | 2.42.4 | |

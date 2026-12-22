@@ -79,11 +79,7 @@ ln -sf libcrypto.so.4 libcrypto.so
 ln -sf libssl.so.4 libssl.so
 ```
 
-#### Chapter 8.1.6 - Installing `gmp`
-
-TODO: document this once we get `gmp` to build.
-
-#### Chapter 8.1.7 - Installing `ncurses`
+#### Chapter 8.1.6 - Installing `ncurses`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
@@ -109,7 +105,7 @@ for dir in tabset terminfo; do
 done
 ```
 
-#### Chapter 8.1.8 - Installing `coreutils`
+#### Chapter 8.1.7 - Installing `coreutils`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs
@@ -127,7 +123,7 @@ done
 cp -r ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/libexec/coreutils ./libexec/
 ```
 
-#### Chapter 8.1.9 - Installing `util-linux`
+#### Chapter 8.1.8 - Installing `util-linux`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/lib
@@ -159,7 +155,7 @@ done
 ln -sf last lastb
 ```
 
-#### Chapter 8.1.10 - Installing `kmod`
+#### Chapter 8.1.9 - Installing `kmod`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
@@ -169,7 +165,7 @@ for link in lsmod rmmod insmod modinfo modprobe depmod; do
 done
 ```
 
-#### Chapter 8.1.11 - Installing `procps`
+#### Chapter 8.1.10 - Installing `procps`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs
@@ -186,7 +182,7 @@ ln -sf libproc2.so.1.0.2 libproc2.so.1
 ln -sf libproc2.so.1.0.2 libproc2.so
 ```
 
-#### Chapter 8.1.12 - Installing `dash`
+#### Chapter 8.1.11 - Installing `dash`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
@@ -194,7 +190,7 @@ cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/bin/dash ./
 ln -sf dash sh
 ```
 
-#### Chapter 8.1.13 - Installing `grep`
+#### Chapter 8.1.12 - Installing `grep`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
@@ -203,14 +199,14 @@ for bin in grep egrep fgrep; do
 done
 ```
 
-#### Chapter 8.1.14 - Installing `sed`
+#### Chapter 8.1.13 - Installing `sed`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
 cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/bin/sed ./
 ```
 
-#### Chapter 8.1.15 - Installing `bc`
+#### Chapter 8.1.14 - Installing `bc`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
@@ -219,7 +215,7 @@ for bin in bc dc; do
 done
 ```
 
-#### Chapter 8.1.16 - Installing `tar`
+#### Chapter 8.1.15 - Installing `tar`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs
@@ -227,7 +223,7 @@ cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/bin/tar ./bin/
 cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/libexec/rmt ./libexec/
 ```
 
-#### Chapter 8.1.17 - Installing `gzip`
+#### Chapter 8.1.16 - Installing `gzip`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
@@ -237,14 +233,14 @@ for bin in gunzip gzexe gzip uncompress zcat zcmp zdiff zegrep zfgrep zforce\
 done
 ```
 
-#### Chapter 8.1.18 - Installing `time`
+#### Chapter 8.1.17 - Installing `time`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
 cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/bin/time ./
 ```
 
-#### Chapter 8.1.19 - Installing `nano`
+#### Chapter 8.1.18 - Installing `nano`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
@@ -252,7 +248,7 @@ cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/bin/nano ./
 ln -sf nano rnano
 ```
 
-#### Chapter 8.1.20 - Installing `fastfetch`
+#### Chapter 8.1.19 - Installing `fastfetch`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
