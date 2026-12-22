@@ -41,7 +41,8 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-gdb
       ASFLAGS="${TUX64_ASFLAGS_HOST}" \
       LDFLAGS="${TUX64_LDFLAGS_HOST}" \
       --enable-host-pie \
-      --enable-lto
+      --enable-lto \
+      --without-guile
 )
 
 make -j${TUX64_MAKEOPTS}
@@ -70,7 +71,8 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_LINUX}-gdb
       ASFLAGS="${TUX64_ASFLAGS_HOST}" \
       LDFLAGS="${TUX64_LDFLAGS_HOST}" \
       --enable-host-pie \
-      --enable-lto
+      --enable-lto \
+      --without-guile
 )
 
 make -j${TUX64_MAKEOPTS}
