@@ -275,7 +275,21 @@ root:x:0:0::/root:/bin/sh
 This assigns the name "root" to account 0 with a home directory located at
 `/root` and login shell `/bin/sh`.
 
-#### Chapter 7.2.2 - Configuring `/etc/profile`
+#### Chapter 7.2.2 - Configuring `/etc/group`
+
+`/etc/group` defines the groups for the system and every account from
+`/etc/passwd` which is part of each group.  Open
+`${TUX64_BUILD_ROOT}/rootfs/etc/group` in your text editor and paste in the
+following:
+
+```
+root:x:0:root
+```
+
+This will create a group named "root" with group ID 0 with the user account
+"root" belonging to the group.
+
+#### Chapter 7.2.3 - Configuring `/etc/profile`
 
 `/etc/profile` is a shell script run on startup by `dash`.  It can be useful
 for setting global shell configuration.  Open
