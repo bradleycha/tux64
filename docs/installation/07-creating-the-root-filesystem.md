@@ -260,7 +260,55 @@ cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/bin/fastfetch ./
 We now need to create configuration files which will be used by our userspace
 software.
 
-TODO: document configuration, such as `.bashrc`.
+#### Chapter 7.2.1 - Configuring `/etc/passwd`
+
+`/etc/passwd` defines the accounts for the system.  Some software, such as
+`whoami`, will use `/etc/passwd` to get the name of an account.  Therefore, we
+need to at least define the root account.  Open
+`${TUX64_BUILD_ROOT}/rootfs/etc/passwd` in your text editor of choice and add
+the following:
+
+```
+root:x:0:0::/root:/bin/sh
+```
+
+This assigns the name "root" to account 0 with a home directory located at
+`/root` and login shell `/bin/sh`.
+
+#### Chapter 7.2.2 - Configuring `/etc/profile`
+
+`/etc/profile` is a shell script run on startup by `dash`.  It can be useful
+for setting global shell configuration.  Open
+`${TUX64_BUILD_ROOT}/rootfs/etc/profile` in your text editor and paste in the
+following:
+
+```
+# /etc/profile sample configuration
+
+# color codes which can prefix text to add color
+NOCOLOR="$(tput sgr0)"
+BLACK="$(tput setaf 0)"
+RED="$(tput setaf 1)"
+GREEN="$(tput setaf 2)"
+BROWN="$(tput setaf 3)"
+BLUE="$(tput setaf 4)"
+PURPLE="$(tput setaf 5)"
+CYAN="$(tput setaf 6)"
+LIGHT_GRAY="$(tput setaf 7)"
+
+# these must be gathered from the system
+USER=$(whoami)
+HOST=$(uname -n 2>/dev/null)
+
+# this formats the shell prompt to look like "[user@host] $"
+PS1="$LIGHT_GRAY[${RED}${USER}${LIGHT_GRAY}@${BROWN}${HOST}$LIGHT_GRAY] $LIGHT_GRAY\$$NOCOLOR "
+
+# enable color output on tools which support it
+alias ls="ls --color=auto"
+alias grep="grep --color=auto"
+alias dir="dir --color=auto"
+alias vdir="vdir --color=auto"
+```
 
 ### Chapter 7.3 - Creating The Root Filesystem Image
 
