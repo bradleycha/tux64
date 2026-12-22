@@ -2,7 +2,7 @@
 <img src="../logo.png" width="156" height="156"/>
 
 * Previous Page: [Chapter 5 - Building Userspace Software](05-building-userspace-software.md)
-* Next Page: [Chapter 7 - Creating The Initramfs](07-creating-the-initramfs.md)
+* Next Page: [Chapter 7 - Creating The Root Filesystem](07-creating-the-root-filesystem.md)
 
 ## Chapter 6 - Building The Kernel
 
@@ -215,5 +215,5 @@ the kernel sources on the root filesystem would use way too much memory, in
 addition to the automatically generated symlink being broken.
 
 If successful, we will now proceed to
-[creating the initramfs](07-creating-the-initramfs.md).
+[creating the root filesystem](07-creating-the-root-filesystem.md).
 

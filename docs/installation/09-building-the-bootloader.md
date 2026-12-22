@@ -1,7 +1,7 @@
 # Tux64 Installation Guide
 <img src="../logo.png" width="156" height="156"/>
 
-* Previous Page: [Chapter 8 - Creating The Root Filesystem](08-creating-the-root-filesystem.md)
+* Previous Page: [Chapter 8 - Creating The Initramfs](08-creating-the-initramfs.md)
 * Next Page: [Chapter 10 - Creating The ROM Image](10-creating-the-rom-image.md)
 
 ## Chapter 9 - Building The Bootloader

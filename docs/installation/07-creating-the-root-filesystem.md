@@ -1,15 +1,15 @@
 # Tux64 Installation Guide
 <img src="../logo.png" width="156" height="156"/>
 
-* Previous Page: [Chapter 7 - Creating The Initramfs](07-creating-the-initramfs.md)
-* Next Page: [Chapter 9 - Building The Bootloader](09-building-the-bootloader.md)
+* Previous Page: [Chapter 6 - Building The Kernel](06-building-the-kernel.md)
+* Next Page: [Chapter 8 - Creating The Initramfs](08-creating-the-initramfs.md)
 
-## Chapter 8 - Creating The Root Filesystem
+## Chapter 7 - Creating The Root Filesystem
 
 We will now create our root filesystem which we will use to install the
 userspace software to the Nintendo 64.
 
-### Chapter 8.1 - Installing The Userspace Software
+### Chapter 7.1 - Installing The Userspace Software
 
 We will now install all the software we built in
 [Chapter 5](05-building-userspace-software.md).  We manually install because
@@ -30,7 +30,7 @@ ln -sf usr/libexec libexec
 
 We will now start installing all of our built userspace software.
 
-#### Chapter 8.1.1 - Installing `gcc`
+#### Chapter 7.1.1 - Installing `gcc`
 
 While `gcc` is a compiler which runs on the host, it also contains support
 libraries which must be linked to userspace applications at runtime.
@@ -44,7 +44,7 @@ ln -sf libstdc++.so.6.0.36 libstdc++.so.6
 ln -sf libstdc++.so.6 libstdc++.so
 ```
 
-#### Chapter 8.1.2 - Installing `musl`
+#### Chapter 7.1.2 - Installing `musl`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/lib
@@ -52,7 +52,7 @@ cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/lib/libc.so ./
 ln -sf libc.so ld-musl-mips.so.1
 ```
 
-#### Chapter 8.1.3 - Installing `tux64-lib`
+#### Chapter 7.1.3 - Installing `tux64-lib`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/lib
@@ -60,7 +60,7 @@ cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/lib/libtux64-0.1.0+setup.
 ln -sf libtux64-0.1.0+setup.so libtux64.so
 ```
 
-#### Chapter 8.1.4 - Installing `tux64-init`
+#### Chapter 7.1.4 - Installing `tux64-init`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/sbin
@@ -68,7 +68,7 @@ cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/bin/tux64-init ./
 ln -sf tux64-init init
 ```
 
-#### Chapter 8.1.5 - Installing `openssl`
+#### Chapter 7.1.5 - Installing `openssl`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/lib
@@ -79,7 +79,7 @@ ln -sf libcrypto.so.4 libcrypto.so
 ln -sf libssl.so.4 libssl.so
 ```
 
-#### Chapter 8.1.6 - Installing `ncurses`
+#### Chapter 7.1.6 - Installing `ncurses`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
@@ -105,7 +105,7 @@ for dir in tabset terminfo; do
 done
 ```
 
-#### Chapter 8.1.7 - Installing `coreutils`
+#### Chapter 7.1.7 - Installing `coreutils`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs
@@ -123,7 +123,7 @@ done
 cp -r ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/libexec/coreutils ./libexec/
 ```
 
-#### Chapter 8.1.8 - Installing `util-linux`
+#### Chapter 7.1.8 - Installing `util-linux`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/lib
@@ -155,7 +155,7 @@ done
 ln -sf last lastb
 ```
 
-#### Chapter 8.1.9 - Installing `kmod`
+#### Chapter 7.1.9 - Installing `kmod`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
@@ -165,7 +165,7 @@ for link in lsmod rmmod insmod modinfo modprobe depmod; do
 done
 ```
 
-#### Chapter 8.1.10 - Installing `procps`
+#### Chapter 7.1.10 - Installing `procps`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs
@@ -182,7 +182,7 @@ ln -sf libproc2.so.1.0.2 libproc2.so.1
 ln -sf libproc2.so.1.0.2 libproc2.so
 ```
 
-#### Chapter 8.1.11 - Installing `dash`
+#### Chapter 7.1.11 - Installing `dash`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
@@ -190,7 +190,7 @@ cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/bin/dash ./
 ln -sf dash sh
 ```
 
-#### Chapter 8.1.12 - Installing `grep`
+#### Chapter 7.1.12 - Installing `grep`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
@@ -199,14 +199,14 @@ for bin in grep egrep fgrep; do
 done
 ```
 
-#### Chapter 8.1.13 - Installing `sed`
+#### Chapter 7.1.13 - Installing `sed`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
 cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/bin/sed ./
 ```
 
-#### Chapter 8.1.14 - Installing `bc`
+#### Chapter 7.1.14 - Installing `bc`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
@@ -215,7 +215,7 @@ for bin in bc dc; do
 done
 ```
 
-#### Chapter 8.1.15 - Installing `tar`
+#### Chapter 7.1.15 - Installing `tar`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs
@@ -223,7 +223,7 @@ cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/bin/tar ./bin/
 cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/libexec/rmt ./libexec/
 ```
 
-#### Chapter 8.1.16 - Installing `gzip`
+#### Chapter 7.1.16 - Installing `gzip`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
@@ -233,14 +233,14 @@ for bin in gunzip gzexe gzip uncompress zcat zcmp zdiff zegrep zfgrep zforce\
 done
 ```
 
-#### Chapter 8.1.17 - Installing `time`
+#### Chapter 7.1.17 - Installing `time`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
 cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/bin/time ./
 ```
 
-#### Chapter 8.1.18 - Installing `nano`
+#### Chapter 7.1.18 - Installing `nano`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
@@ -248,21 +248,21 @@ cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/bin/nano ./
 ln -sf nano rnano
 ```
 
-#### Chapter 8.1.19 - Installing `fastfetch`
+#### Chapter 7.1.19 - Installing `fastfetch`
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
 cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/bin/fastfetch ./
 ```
 
-### Chapter 8.2 - Configuring The Root Filesystem
+### Chapter 7.2 - Configuring The Root Filesystem
 
 We now need to create configuration files which will be used by our userspace
 software.
 
 TODO: document configuration, such as `.bashrc`.
 
-### Chapter 8.3 - Creating The Root Filesystem Image
+### Chapter 7.3 - Creating The Root Filesystem Image
 
 To use our root filesystem with Linux on the Nintendo 64, we need to embed it
 as an image file into the cartridge.  Thus, we need to create a disk image.
@@ -306,7 +306,9 @@ configure certain properties, such as the GUID.  For more information, it is
 recommended to read the manpages for `mke2fs`.
 
 We now have our root filesystem image created, and ready to be installed.
-However, we still need a way to boot our kernel image with our root filesystem.
+However, depending on if you installed extra software or have your setup
+configured differently from this tutorial, you may need extra work done to
+prepare the root filesystem to be mounted.
 
-To fix this, we need to [build the bootloader](09-building-the-bootloader.md).
+To fix this, we need to [create an initramfs image](08-creating-the-initramfs.md).
 
