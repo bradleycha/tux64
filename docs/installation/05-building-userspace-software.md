@@ -31,7 +31,6 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_LINUX}-tux64-lib
       --host=${TUX64_TARGET_N64_LINUX} \
       --prefix=${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX} \
       CFLAGS="${TUX64_CFLAGS_N64_LINUX}" \
-      ASFLAGS="${TUX64_ASFLAGS_N64_LINUX}" \
       LDFLAGS="${TUX64_LDFLAGS_N64_LINUX}" \
       --enable-platform-cpu-signed-integer-format-twos-complement \
       --enable-platform-mips-n64 \
@@ -65,7 +64,6 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_LINUX}-tux64-n64io
       --host=${TUX64_TARGET_N64_LINUX} \
       --prefix=${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX} \
       CFLAGS="${TUX64_CFLAGS_N64_LINUX}" \
-      ASFLAGS="${TUX64_ASFLAGS_N64_LINUX}" \
       LDFLAGS="${TUX64_LDFLAGS_N64_LINUX}" \
       --disable-shared
 )
@@ -249,7 +247,6 @@ cd ${TUX64_BUILD_ROOT}/builds/coreutils
       --host=${TUX64_TARGET_N64_LINUX} \
       --prefix=${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX} \
       CFLAGS="${TUX64_CFLAGS_N64_LINUX}" \
-      ASFLAGS="${TUX64_ASFLAGS_N64_LINUX}" \
       LDFLAGS="${TUX64_LDFLAGS_N64_LINUX}" \
       --disable-largefile \
       --disable-threads \
@@ -286,7 +283,6 @@ cd ${TUX64_BUILD_ROOT}/builds/util-linux
       --host=${TUX64_TARGET_N64_LINUX} \
       --prefix=${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX} \
       CFLAGS="${TUX64_CFLAGS_N64_LINUX}" \
-      ASFLAGS="${TUX64_ASFLAGS_N64_LINUX}" \
       LDFLAGS="${TUX64_LDFLAGS_N64_LINUX}" \
       --disable-largefile \
       --disable-assert \
@@ -369,7 +365,6 @@ cd ${TUX64_BUILD_ROOT}/builds/procps
       --host=${TUX64_TARGET_N64_LINUX} \
       --prefix=${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX} \
       CFLAGS="${TUX64_CFLAGS_N64_LINUX}" \
-      ASFLAGS="${TUX64_ASFLAGS_N64_LINUX}" \
       LDFLAGS="${TUX64_LDFLAGS_N64_LINUX}" \
       --disable-largefile \
       --disable-nls \
@@ -400,7 +395,6 @@ cd ${TUX64_BUILD_ROOT}/builds/dash
       --host=${TUX64_TARGET_N64_LINUX} \
       --prefix=${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX} \
       CFLAGS="${TUX64_CFLAGS_N64_LINUX}" \
-      ASFLAGS="${TUX64_ASFLAGS_N64_LINUX}" \
       LDFLAGS="${TUX64_LDFLAGS_N64_LINUX}" \
       --enable-fnmatch
 )

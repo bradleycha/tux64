@@ -30,7 +30,6 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-tux64-lib
       --host=${TUX64_TARGET_N64_BOOTLOADER} \
       --prefix=${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_BOOTLOADER} \
       CFLAGS="${TUX64_CFLAGS_N64_BOOTLOADER}" \
-      ASFLAGS="${TUX64_ASFLAGS_N64_BOOTLOADER}" \
       LDFLAGS="${TUX64_LDFLAGS_N64_BOOTLOADER}" \
       --enable-platform-cpu-signed-integer-format-twos-complement \
       --enable-platform-mips-n64 \

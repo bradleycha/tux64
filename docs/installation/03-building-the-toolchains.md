@@ -32,7 +32,6 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils-bootstrap
    --program-prefix=${TUX64_TARGET_HOST}- \
    CFLAGS="${TUX64_CFLAGS_HOST}" \
    CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
-   ASFLAGS="${TUX64_ASFLAGS_HOST}" \
    LDFLAGS="${TUX64_LDFLAGS_HOST}" \
    --disable-werror \
    --enable-host-pie \
@@ -179,7 +178,6 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_HOST}-binutils
       --program-prefix=${TUX64_TARGET_HOST}- \
       CFLAGS="${TUX64_CFLAGS_HOST}" \
       CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
-      ASFLAGS="${TUX64_ASFLAGS_HOST}" \
       LDFLAGS="${TUX64_LDFLAGS_HOST}" \
       --disable-werror \
       --enable-host-pie \
@@ -214,7 +212,6 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_BOOTLOADER}-binutils
       --program-prefix=${TUX64_TARGET_N64_BOOTLOADER}- \
       CFLAGS="${TUX64_CFLAGS_HOST}" \
       CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
-      ASFLAGS="${TUX64_ASFLAGS_HOST}" \
       LDFLAGS="${TUX64_LDFLAGS_HOST}" \
       --disable-werror \
       --enable-host-pie \
@@ -308,7 +305,6 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_LINUX}-binutils
       --program-prefix=${TUX64_TARGET_N64_LINUX}- \
       CFLAGS="${TUX64_CFLAGS_HOST}" \
       CXXFLAGS="${TUX64_CXXFLAGS_HOST}" \
-      ASFLAGS="${TUX64_ASFLAGS_HOST}" \
       LDFLAGS="${TUX64_LDFLAGS_HOST}" \
       --disable-werror \
       --enable-host-pie \
@@ -383,7 +379,6 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_LINUX}-musl-bootstrap
       --prefix=${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX} \
       --syslibdir=${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/lib \
       CFLAGS="${TUX64_CFLAGS_N64_LINUX} -fno-lto" \
-      ASFLAGS="${TUX64_ASFLAGS_N64_LINUX}" \
       LDFLAGS="${TUX64_LDFLAGS_N64_LINUX} -fno-lto" \
       --enable-static \
       --disable-shared
@@ -421,7 +416,6 @@ cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_LINUX}-musl
       --prefix=${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX} \
       --syslibdir=${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/lib \
       CFLAGS="${TUX64_CFLAGS_N64_LINUX} -fno-lto" \
-      ASFLAGS="${TUX64_ASFLAGS_N64_LINUX}" \
       LDFLAGS="${TUX64_LDFLAGS_N64_LINUX} -fno-lto" \
       --enable-static \
       --enable-shared
