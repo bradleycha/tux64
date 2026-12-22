@@ -112,7 +112,8 @@ cd ${TUX64_BUILD_ROOT}/builds/e2fsprogs
       --disable-resizer \
       --disable-defrag \
       --disable-uuidd \
-      --disable-fuse2fs
+      --disable-fuse2fs \
+      --with-gnu-ld
 )
 
 make -j${TUX64_MAKEOPTS}

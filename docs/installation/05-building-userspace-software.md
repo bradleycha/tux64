@@ -256,6 +256,7 @@ cd ${TUX64_BUILD_ROOT}/builds/coreutils
       --without-libsmack \
       --disable-libcap \
       --disable-nls \
+      --with-gnu-ld \
       --without-selinux \
       --without-libgmp \
       --with-openssl=yes
@@ -308,6 +309,7 @@ cd ${TUX64_BUILD_ROOT}/builds/util-linux
       --disable-hwclock-cmos \
       --disable-pylibmount \
       --disable-year2038 \
+      --with-gnu-ld \
       --without-ncursesw \
       --with-ncurses \
       --without-btrfs \
@@ -372,6 +374,7 @@ cd ${TUX64_BUILD_ROOT}/builds/procps
       --disable-static \
       --enable-shared \
       --disable-numa \
+      --with-gnu-ld \
       --without-libintl-prefix
 )
 
