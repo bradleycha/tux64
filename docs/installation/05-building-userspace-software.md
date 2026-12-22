@@ -255,8 +255,10 @@ cd ${TUX64_BUILD_ROOT}/builds/coreutils
       --disable-threads \
       --disable-acl \
       --disable-assert \
+      --disable-xattr \
       --disable-libsmack \
       --without-libsmack \
+      --disable-year2038 \
       --disable-libcap \
       --disable-nls \
       --with-gnu-ld \
