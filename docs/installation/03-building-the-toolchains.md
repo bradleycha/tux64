@@ -367,8 +367,8 @@ compiler runtime.  We will build a shared object for `musl` once our toolchain
 is complete.
 
 ```
-mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_LINUX}-musl-bootstrap
-cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_LINUX}-musl-bootstrap
+mkdir ${TUX64_BUILD_ROOT}/builds/musl-bootstrap
+cd ${TUX64_BUILD_ROOT}/builds/musl-bootstrap
 
 (
    . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
@@ -404,8 +404,8 @@ present, however `libgcc` depends on having `musl` built.  This circular
 dependency is why we couldn't just build `musl` as a shared library right away.
 
 ```
-mkdir ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_LINUX}-musl
-cd ${TUX64_BUILD_ROOT}/builds/${TUX64_TARGET_N64_LINUX}-musl
+mkdir ${TUX64_BUILD_ROOT}/builds/musl
+cd ${TUX64_BUILD_ROOT}/builds/musl
 
 (
    . ${TUX64_BUILD_ROOT}/scripts/usetoolchain.sh \
