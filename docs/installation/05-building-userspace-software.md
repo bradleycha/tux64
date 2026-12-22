@@ -432,8 +432,9 @@ cd ${TUX64_BUILD_ROOT}/builds/grep
       --disable-threads \
       --disable-assert \
       --disable-nls \
-      --disable-perl-regexp \
       --disable-largefile \
+      --disable-perl-regexp \
+      --disable-year2038 \
       --with-gnu-ld
 )
 
