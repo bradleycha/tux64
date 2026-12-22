@@ -176,10 +176,10 @@ done
 cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/sbin/sysctl ./sbin/
 
 cd ${TUX64_BUILD_ROOT}/rootfs/lib
-cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/lib/libproc2.so.1.0.2 ./
-${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_N64_LINUX}-strip libproc2.so.1.0.2
-ln -sf libproc2.so.1.0.2 libproc2.so.1
-ln -sf libproc2.so.1.0.2 libproc2.so
+cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/lib/libproc2.so.1.0.3 ./
+${TUX64_BUILD_ROOT}/tools/bin/${TUX64_TARGET_N64_LINUX}-strip libproc2.so.1.0.3
+ln -sf libproc2.so.1.0.3 libproc2.so.1
+ln -sf libproc2.so.1.0.3 libproc2.so
 ```
 
 #### Chapter 7.1.11 - Installing `dash`

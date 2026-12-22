@@ -96,24 +96,24 @@ the format `[NAME]-[VERSION]`.
 | [binutils](https://www.gnu.org/software/binutils/) | 2.47 | |
 | [gcc](https://gcc.gnu.org/) | 16.2.0 | |
 | [e2fsprogs](https://e2fsprogs.sourceforge.net/) | 1.47.4 | Signatures should be checked against the uncompressed tarball, not the compressed one (i.e. `xz --decompress e2fsprogs-*.tar.xz && gpg --verify e2fsprogs-*.tar.sign`). |
-| [linux](https://kernel.org/) | 6.18.54 | Same note as for `e2fsprogs`. |
+| [linux](https://kernel.org/) | 6.18.70 | Same note as for `e2fsprogs`. |
 | [musl](https://musl.libc.org/) | 1.2.6 | It is highly recommended to apply the security patches listed on the homepage.  You can download the patch file (link is the underlined "patch"/"patched") and apply it with `cd musl-* && git apply [patch]`. |
-| [zlib](https://zlib.net/) | 1.3.2 | |
-| [openssl](https://openssl-library.org/) | 4.0.3 | |
+| [zlib](https://zlib.net/) | 1.4 | |
+| [openssl](https://openssl-library.org/) | 4.1.1 | |
 | [ncurses](https://invisible-island.net/ncurses/) | 6.6 | Signed tarballs are not available.  Older package versions can be found [here](https://invisible-island.net/archives/ncurses/). |
 | [coreutils](https://www.gnu.org/software/coreutils/) | 9.12 | |
-| [util-linux](https://kernel.org/pub/linux/utils/util-linux/) | 2.42.4 | |
+| [util-linux](https://kernel.org/pub/linux/utils/util-linux/) | 2.42.4 | Same note as for `e2fsprogs` and `linux`. |
 | [kmod](https://github.com/kmod-project/kmod) | 34 | Signed tarballs are not available.  Make sure to generate build scripts with `autogen.sh` in the extracted tarball. |
-| [procps](https://gitlab.com/procps-ng/procps/) | 4.0.7 | Signed tarballs are not available.  Make sure to generate build scripts with `autogen.sh` in the extracted tarball. |
-| [dash](http://gondor.apana.org.au/~herbert/dash/) | 5.13.5 | Signatures are contained in `dash-*.tar.*.sha512sum`. |
-| [grep](https://www.gnu.org/software/grep/) | 3.9 | |
-| [sed](https://www.gnu.org/software/sed/) | 4.9 | |
+| [procps](https://gitlab.com/procps-ng/procps/) | 4.0.8 | Signed tarballs are not available.  Make sure to generate build scripts with `autogen.sh` in the extracted tarball. |
+| [dash](http://gondor.apana.org.au/~herbert/dash/) | 0.5.13.6 | Signatures are contained in `dash-*.tar.*.sha512sum`. |
+| [grep](https://www.gnu.org/software/grep/) | 3.12 | |
+| [sed](https://www.gnu.org/software/sed/) | 4.10 | |
 | [bc](https://www.gnu.org/software/bc/) | 1.08.2 | |
 | [tar](https://www.gnu.org/software/tar/) | 1.35 | |
 | [gzip](https://www.gnu.org/software/gzip/) | 1.15 | |
 | [time](https://www.gnu.org/software/time/) | 1.10 | |
-| [nano](https://www.nano-editor.org/) | 9.3 | |
-| [fastfetch](https://github.com/fastfetch-cli/fastfetch/) | 2.71.0 | Signed tarballs are not available. |
+| [nano](https://www.nano-editor.org/) | 9.4 | |
+| [fastfetch](https://github.com/fastfetch-cli/fastfetch/) | 2.73.1 | Signed tarballs are not available. |
 
 ### Chapter 2.3 - Installing Scripts
 
