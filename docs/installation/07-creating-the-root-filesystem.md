@@ -317,6 +317,9 @@ HOST=$(uname -n 2>/dev/null)
 # this formats the shell prompt to look like "[user@host] $"
 PS1="$LIGHT_GRAY[${RED}${USER}${LIGHT_GRAY}@${BROWN}${HOST}$LIGHT_GRAY] $LIGHT_GRAY\$$NOCOLOR "
 
+# export our shell path, used by some programs such as dircolors
+export SHELL=/bin/dash
+
 # enable color output on tools which support it
 alias ls="ls --color=auto"
 alias grep="grep --color=auto"
