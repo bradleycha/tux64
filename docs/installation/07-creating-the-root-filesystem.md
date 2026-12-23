@@ -169,9 +169,10 @@ done
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs
-for bin in free hugetop kill pgrep pidof pidwait pkill pmap ps pwdx slabtop\
-   tload top uptime vmstat w watch; do
-   cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/bin/$bin ./bin/
+for bin in free kill pgrep pidof pidwait pkill pmap ps pwdx tload top uptime\
+    vmstat w watch; do
+
+    cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/bin/$bin ./bin/
 done
 cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/sbin/sysctl ./sbin/
 
