@@ -127,7 +127,7 @@ cp -r ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/libexec/coreutils ./li
 
 ```
 cd ${TUX64_BUILD_ROOT}/rootfs/lib
-for lib in blkid fdisk smartcols; do
+for lib in blkid fdisk mount smartcols; do
     cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/lib/lib${lib}.so.1.1.0 ./
     ln -sf lib${lib}.so.1.1.0 lib${lib}.so.1
     ln -sf lib${lib}.so.1 lib${lib}.so
@@ -137,22 +137,15 @@ ln -sf libuuid.so.1.3.0 libuuid.so.1
 ln -sf libuuid.so.1 libuuid.so
 
 cd ${TUX64_BUILD_ROOT}/rootfs/bin
-for bin in bits cal chmem choom chrt colcrt colrm column copyfilerange\
-    coresched dmesg eject enosys exch fadvise fallocate fincore findmnt flock\
-    getino getopt hardlink hexdump ionice ipcmk ipcrm ipcs irqtop isosize kill\
-    last logger look lsblk lsclocks lscpu lsfd lsipc lsirq lslocks lslogins\
-    lsmem lsns mcookie mesg more mountpoint namei nsenter pipesz prlimit rename\
-    renice rev script scriptlive scriptreplay setarch setpgid setsid setterm\
-    taskset uclampset ul unshare utmpdump uuidgen uuidparse waitpid wdctl\
+for bin in bits cal choom chrt colcrt colrm column copyfilerange dmesg exch\
+    fincore findmnt getino getopt hardlink hexdump ionice ipcs kill logger look\
+    lsblk lsclocks lscpu lsfd lsipc lsirq lslocks lslogins lsns mcookie mesg\
+    more mountpoint namei pipesz prlimit rename renice rev setarch setpgid\
+    setsid setterm taskset uclampset ul unshare utmpdump uuidgen uuidparse\
     whereis; do
     
     cp ${TUX64_BUILD_ROOT}/tools/${TUX64_TARGET_N64_LINUX}/bin/$bin ./
 done
-
-for link in linux32 linux64 mips mips32 mips64 uname26; do
-    ln -sf setarch $link
-done
-ln -sf last lastb
 ```
 
 #### Chapter 7.1.9 - Installing `kmod`

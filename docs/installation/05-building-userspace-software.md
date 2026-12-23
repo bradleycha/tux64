@@ -307,10 +307,23 @@ cd ${TUX64_BUILD_ROOT}/builds/util-linux
       --disable-widechar \
       --disable-liblastlog2 \
       --disable-pam-lastlog2 \
+      --disable-fallocate \
+      --disable-nsenter \
+      --disable-setpriv \
+      --disable-eject \
       --disable-plymouth_support \
       --disable-cramfs \
       --disable-bfs \
-      --disable-setpriv \
+      --disable-wdctl \
+      --disable-waitpid \
+      --disable-enosys \
+      --disable-lsmem \
+      --disable-chmem \
+      --disable-ipcmk \
+      --disable-ipcrm \
+      --disable-irqtop \
+      --disable-scriptutils \
+      --disable-last \
       --disable-raw \
       --disable-chfn-chsh \
       --disable-login \
