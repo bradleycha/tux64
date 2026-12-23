@@ -58,6 +58,7 @@ General setup  --->
   [ ] Support initial ramdisk/ramfs compressed using LZO
   [ ] Support initial ramdisk/ramfs compressed using LZ4
   [ ] Support initial ramdisk/ramfs compressed using ZSTD
+  (0) Length to try to wrap the cmdline when logged at boot
 
   Configure standard kernel features (expert users)  --->
     [*] Enable support for printk
@@ -83,7 +84,7 @@ General setup  --->
 
 Executable file formats  --->
   [*] Kernel support for ELF binaries
-  <M> Kernel support for scripts starting with #!
+  <*> Kernel support for scripts starting with #!
 
 Memory Management options  --->
   [ ] Support for paging of anonymous memory (swap)  ----
@@ -119,8 +120,8 @@ Device drivers  --->
     [*] Bootup logo  --->
       [ ] Standard black and white Linux logo
       [ ] Standard 16-color Linux logo
-      [ ] Standard 224-color Linux logo
-      [*] 224-color Tux64 logo
+      [*] Standard 224-color Linux logo
+      (drivers/video/logo/logo_tux64_clut224.ppm) 224-color logo .ppm file
 
   Input device support  --->
     <M>   Event interface

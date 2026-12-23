@@ -96,7 +96,7 @@ the format `[NAME]-[VERSION]`.
 | [binutils](https://www.gnu.org/software/binutils/) | 2.47 | |
 | [gcc](https://gcc.gnu.org/) | 16.2.0 | |
 | [e2fsprogs](https://e2fsprogs.sourceforge.net/) | 1.47.4 | Signatures should be checked against the uncompressed tarball, not the compressed one (i.e. `xz --decompress e2fsprogs-*.tar.xz && gpg --verify e2fsprogs-*.tar.sign`). |
-| [linux](https://kernel.org/) | 6.18.70 | Same note as for `e2fsprogs`. |
+| [linux](https://kernel.org/) | 7.3.10 | Same note as for `e2fsprogs`. |
 | [musl](https://musl.libc.org/) | 1.2.6 | It is highly recommended to apply the security patches listed on the homepage.  You can download the patch file (link is the underlined "patch"/"patched") and apply it with `cd musl-* && git apply [patch]`. |
 | [zlib](https://zlib.net/) | 1.4 | |
 | [openssl](https://openssl-library.org/) | 4.1.1 | |

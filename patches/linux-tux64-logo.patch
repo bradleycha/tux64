@@ -1,44 +1,15 @@
 diff --git a/drivers/video/logo/Kconfig b/drivers/video/logo/Kconfig
-index ce6bb7535..89a281986 100644
+index cda15b958..df8a9b644 100644
 --- a/drivers/video/logo/Kconfig
 +++ b/drivers/video/logo/Kconfig
-@@ -70,4 +70,9 @@ config LOGO_SUPERH_CLUT224
- 	depends on SUPERH
- 	default y
- 
-+config LOGO_TUX64_CLUT224
-+	bool "224-color Tux64 logo"
-+	depends on MIPS_TUX64
-+	default y
-+
- endif # LOGO
-diff --git a/drivers/video/logo/Makefile b/drivers/video/logo/Makefile
-index 895c60b84..b78ec5840 100644
---- a/drivers/video/logo/Makefile
-+++ b/drivers/video/logo/Makefile
-@@ -13,6 +13,7 @@ obj-$(CONFIG_LOGO_SUN_CLUT224)		+= logo_sun_clut224.o
- obj-$(CONFIG_LOGO_SUPERH_MONO)		+= logo_superh_mono.o
- obj-$(CONFIG_LOGO_SUPERH_VGA16)		+= logo_superh_vga16.o
- obj-$(CONFIG_LOGO_SUPERH_CLUT224)	+= logo_superh_clut224.o
-+obj-$(CONFIG_LOGO_TUX64_CLUT224)	+= logo_tux64_clut224.o
- 
- obj-$(CONFIG_SPU_BASE)			+= logo_spe_clut224.o
- 
-diff --git a/drivers/video/logo/logo.c b/drivers/video/logo/logo.c
-index 141f15a9a..c043aec47 100644
---- a/drivers/video/logo/logo.c
-+++ b/drivers/video/logo/logo.c
-@@ -99,6 +99,10 @@ const struct linux_logo * __ref fb_find_logo(int depth)
- #ifdef CONFIG_LOGO_SUPERH_CLUT224
- 		/* SuperH Linux logo */
- 		logo = &logo_superh_clut224;
-+#endif
-+#ifdef CONFIG_LOGO_TUX64_CLUT224
-+		/* Tux64 Linux logo */
-+		logo = &logo_tux64_clut224;
- #endif
- 	}
- 	return logo;
+@@ -66,6 +66,7 @@ config LOGO_LINUX_CLUT224_FILE
+ 	default "drivers/video/logo/logo_sgi_clut224.ppm" if SGI_IP22 || SGI_IP27 || SGI_IP32
+ 	default "drivers/video/logo/logo_sun_clut224.ppm" if SPARC
+ 	default "drivers/video/logo/logo_superh_clut224.ppm" if SUPERH
++	default "drivers/video/logo/logo_tux64_clut224.ppm" if MIPS_TUX64
+ 	default "drivers/video/logo/logo_linux_clut224.ppm"
+ 	help
+ 	  Takes a path to a 224-color logo in the portable pixmap file
 diff --git a/drivers/video/logo/logo_tux64_clut224.ppm b/drivers/video/logo/logo_tux64_clut224.ppm
 new file mode 100644
 index 000000000..2cccde484
@@ -19249,15 +19220,3 @@ index 000000000..2cccde484
 +0
 +0
 +0
-diff --git a/include/linux/linux_logo.h b/include/linux/linux_logo.h
-index e37699b7e..9584186c7 100644
---- a/include/linux/linux_logo.h
-+++ b/include/linux/linux_logo.h
-@@ -42,6 +42,7 @@ extern const struct linux_logo logo_superh_mono;
- extern const struct linux_logo logo_superh_vga16;
- extern const struct linux_logo logo_superh_clut224;
- extern const struct linux_logo logo_spe_clut224;
-+extern const struct linux_logo logo_tux64_clut224;
- 
- extern const struct linux_logo *fb_find_logo(int depth);
- #ifdef CONFIG_FB_LOGO_EXTRA

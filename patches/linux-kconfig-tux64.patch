@@ -1,8 +1,8 @@
 diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
-index 83a6b68d8..f22b67850 100644
+index 5538c8ef8..7699234e0 100644
 --- a/arch/mips/Kconfig
 +++ b/arch/mips/Kconfig
-@@ -3005,8 +3005,28 @@ choice
+@@ -2993,8 +2993,28 @@ choice
  		bool "Extend builtin kernel arguments with bootloader arguments"
  endchoice
  

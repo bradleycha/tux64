@@ -1,8 +1,8 @@
 diff --git a/drivers/block/n64cart.c b/drivers/block/n64cart.c
-index b9fdeff31..287193b7d 100644
+index 328da73b6..e3f64943b 100644
 --- a/drivers/block/n64cart.c
 +++ b/drivers/block/n64cart.c
-@@ -31,6 +31,9 @@ enum {
+@@ -32,6 +32,9 @@ enum {
  
  static u32 __iomem *reg_base;
  
@@ -12,7 +12,7 @@ index b9fdeff31..287193b7d 100644
  static unsigned int start;
  module_param(start, uint, 0);
  MODULE_PARM_DESC(start, "Start address of the cart block data");
-@@ -121,6 +124,9 @@ static int __init n64cart_probe(struct platform_device *pdev)
+@@ -122,6 +125,9 @@ static int __init n64cart_probe(struct platform_device *pdev)
  	struct gendisk *disk;
  	int err = -ENOMEM;
  
@@ -22,7 +22,7 @@ index b9fdeff31..287193b7d 100644
  	if (!start || !size) {
  		pr_err("start or size not specified\n");
  		return -ENODEV;
-@@ -154,7 +160,7 @@ static int __init n64cart_probe(struct platform_device *pdev)
+@@ -155,7 +161,7 @@ static int __init n64cart_probe(struct platform_device *pdev)
  	if (err)
  		goto out_cleanup_disk;
  
